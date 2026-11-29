@@ -29,23 +29,18 @@ private struct PanelScreen: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack {
-                Spacer(minLength: 0)
-                Button {
-                    showingOptions = true
-                } label: {
-                    Image(systemName: "ellipsis.circle")
-                        .font(.system(size: 19))
-                        .frame(width: 44, height: 44)
-                        .contentShape(Rectangle())
-                }
-                .accessibilityLabel("Paired computer options")
-            }
-            .padding(.horizontal, 4)
-            .background(.bar)
+        // Full-screen panel; the options button is an invisible tap zone in the top-right corner.
+        ZStack(alignment: .topTrailing) {
             PanelView(computer: computer, usb: usb)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+            Button {
+                showingOptions = true
+            } label: {
+                Color.clear
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel("Paired computer options")
         }
         .sheet(isPresented: $showingOptions) {
             ComputerOptionsView(computer: computer, usb: usb) {
